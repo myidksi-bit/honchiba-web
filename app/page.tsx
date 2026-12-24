@@ -88,12 +88,13 @@ export default function Home() {
             src={mainLarge.src}
             alt="금빛 하늘 아래 솔숲에 둘러싸인 혼치바 컨트리클럽 중코스 3번 홀"
             fetchPriority="high"
-            className="h-full w-full object-cover object-top"
+            className="h-full w-full object-cover object-[center_35%]"
           />
         </picture>
 
-        {/* 글자는 사진에서 하늘 아래 어두운 숲 띠(위에서 39~60%)에 맞춘다. */}
-        <div className="absolute inset-x-0 top-[max(26vw,39%)] px-5 text-center text-[#fff3d9] [text-shadow:0_1px_20px_rgb(14_20_6/0.55)]">
+        {/* 글자는 사진 높이의 39% 지점, 하늘 아래 어두운 숲에 맞춘다. 화면이 옆으로 길어 사진의
+            위아래가 잘릴 때도(object-position 35%) 같은 지점을 따라간다. */}
+        <div className="absolute inset-x-0 top-[max(calc(2.67vw+35%),39%)] px-5 text-center text-[#fff3d9] [text-shadow:0_1px_20px_rgb(14_20_6/0.55)]">
           <h1 className="font-serif text-[clamp(2.125rem,4.5vw,4.25rem)] leading-[1.22] font-bold tracking-[-0.015em]">
             혼치바 & <br className="md:hidden" />
             아메리칸 마스터스
