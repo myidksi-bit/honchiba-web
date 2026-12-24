@@ -9,7 +9,7 @@ const types = [
   },
   {
     name: "블랙",
-    price: "2,980만원",
+    price: "1,980만원",
     lines: ["정회원 1명, 무기명 3명", "연회비 없음", "정회원 동반 필수"],
     className: "bg-coal text-white",
     rule: "border-white/25",
