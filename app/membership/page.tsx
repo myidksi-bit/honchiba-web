@@ -32,7 +32,7 @@ const perks: [string, string, string][] = [
 const steps = [
   { title: "구입 신청", text: "상품 확인 후 회원권 구입을 신청합니다." },
   { title: "전자계약", text: "전자계약서를 검토하고 날인합니다." },
-  { title: "연회비 납부", text: "연회비를 납부합니다." },
+  { title: "연회비 납부", text: "골드 회원은 연회비를 납부합니다. 블랙은 연회비가 없습니다." },
   { title: "회원번호 발급", text: "회원번호와 전용 아이디를 발급받습니다." },
   {
     title: "예약",
