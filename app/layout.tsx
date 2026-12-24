@@ -23,6 +23,10 @@ export const metadata: Metadata = {
     images: [{ url: "/og.jpg", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image" },
+  // 네이버 서치어드바이저 소유확인. 지우면 확인이 풀린다. 구글은 public/google08d9053a57765f21.html
+  verification: {
+    other: { "naver-site-verification": "07190c4539e2b4261420dec513bf45f9ddbb0ff1" },
+  },
 };
 
 export default function RootLayout({
