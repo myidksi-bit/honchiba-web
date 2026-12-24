@@ -37,8 +37,8 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, clubOpen]);
 
-  // 첫 화면에서는 사진의 하늘 위에 메뉴를 바로 얹는다.
-  const overSky = pathname === "/" && !scrolled && !open;
+  // 첫 화면에서는 사진의 금빛 하늘에 맞춰 머리 부분을 아이보리로 둔다.
+  const onHome = pathname === "/" && !scrolled && !open;
   const isActive = (href: string) => pathname.startsWith(href);
   const inClub = clubPages.some((p) => isActive(p.href));
   const itemClass = (active: boolean) =>
@@ -49,7 +49,7 @@ export default function Header() {
   return (
     <header
       className={`sticky top-0 z-40 transition-colors ${
-        overSky ? "bg-transparent" : "border-b border-rule bg-white"
+        onHome ? "bg-[#fffaf0]" : "border-b border-rule bg-white"
       }`}
     >
       <nav aria-label="골프장 공식 홈페이지" className="on-dark bg-pine text-white">
@@ -66,12 +66,15 @@ export default function Header() {
           ))}
         </div>
       </nav>
-      <div className="container-x flex h-[76px] items-center justify-between lg:h-[100px]">
-        <Link href="/" aria-label={`${brand.ko} 첫 화면`} className="flex items-center gap-3 lg:gap-4">
-          <Logo white={overSky} className="h-[58px] w-auto lg:h-[80px]" />
-          <span
-            className="font-sans text-[clamp(0.6875rem,3.1vw,0.9375rem)] leading-tight font-semibold tracking-[0.01em] whitespace-nowrap text-pine xl:text-[1.0625rem]"
-          >
+      <div className="container-x flex h-[60px] items-center justify-between lg:h-[72px]">
+        {/* 로고는 본문 왼쪽 선과 화면 끝 사이의 가운데에 둔다. */}
+        <Link
+          href="/"
+          aria-label={`${brand.ko} 첫 화면`}
+          className="-ml-2.5 flex items-center gap-2.5 sm:ml-[calc((max(100vw-1240px,0px)/2+32px)/-2)] lg:gap-3"
+        >
+          <Logo className="h-9 w-auto lg:h-10" />
+          <span className="font-sans text-[clamp(0.6875rem,3.1vw,0.9375rem)] leading-tight font-semibold tracking-[0.01em] whitespace-nowrap text-pine xl:text-[1.0625rem]">
             {brand.en}
           </span>
         </Link>
@@ -167,7 +170,7 @@ export default function Header() {
         id="mobile-menu"
         aria-label="전체 메뉴"
         hidden={!open}
-        className="max-h-[calc(100dvh-116px)] overflow-y-auto border-t border-rule bg-white lg:hidden"
+        className="max-h-[calc(100dvh-100px)] overflow-y-auto border-t border-rule bg-white lg:hidden"
       >
         <ul className="container-x pt-4 pb-8">
           {nav.map((item) =>

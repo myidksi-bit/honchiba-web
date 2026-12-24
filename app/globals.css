@@ -18,7 +18,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 9.5rem;
+  scroll-padding-top: 8.5rem;
 }
 
 /* 읽는 글은 명조, 찾는 글(메뉴·표·버튼·캡션)은 고딕. 제목은 명조 볼드, 바로 아래 설명은 고딕으로 받는다. */

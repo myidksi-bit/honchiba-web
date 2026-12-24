@@ -9,9 +9,9 @@ import { contact, officialSites } from "@/lib/site";
 import accessMap from "@/public/images/access-map.webp";
 import cottage from "@/public/images/cottage-dusk.webp";
 import clubhouse from "@/public/images/hero.webp";
-import homeLarge from "@/public/images/home-2880.webp";
-import homeMedium from "@/public/images/home-1920.webp";
-import homeMobile from "@/public/images/home-mobile.webp";
+import mainLarge from "@/public/images/main-2880.webp";
+import mainMedium from "@/public/images/main-1920.webp";
+import mainMobile from "@/public/images/main-mobile.webp";
 import lvLake from "@/public/images/lv-lake.webp";
 import pvAerial from "@/public/images/pv-aerial.webp";
 
@@ -76,28 +76,29 @@ function FamilyClub({
 export default function Home() {
   return (
     <>
-      <section className="relative -mt-[76px] flex min-h-[max(750px,calc(100svh-40px))] md:min-h-[max(780px,calc(100svh-40px))] xl:min-h-[max(620px,calc(100svh-40px))] flex-col justify-between overflow-hidden bg-[#6fbdf9] lg:-mt-[100px]">
+      <section className="relative min-h-[max(620px,calc(100svh-100px))] overflow-hidden bg-[#1d2110] lg:min-h-[max(620px,calc(100svh-112px))]">
         <picture className="absolute inset-0">
-          <source media="(max-width: 767px)" srcSet={homeMobile.src} />
+          <source media="(max-width: 767px)" srcSet={mainMobile.src} />
           <source
             media="(min-width: 768px)"
-            srcSet={`${homeMedium.src} 1920w, ${homeLarge.src} 2880w`}
+            srcSet={`${mainMedium.src} 1920w, ${mainLarge.src} 2880w`}
             sizes="100vw"
           />
           <img
-            src={homeLarge.src}
-            alt="이른 아침의 혼치바 컨트리클럽 그린과 노란 깃발, 솔숲"
+            src={mainLarge.src}
+            alt="금빛 하늘 아래 솔숲에 둘러싸인 혼치바 컨트리클럽 중코스 3번 홀"
             fetchPriority="high"
-            className="h-full w-full object-cover object-[60%_top] md:object-top"
+            className="h-full w-full object-cover object-top"
           />
         </picture>
 
-        <div className="container-x relative pt-[78px] text-center text-pine lg:pt-[clamp(102px,14vh,170px)]">
-          <h1 className="font-serif text-[clamp(2.125rem,4.5vw,4rem)] leading-[1.22] font-bold tracking-[-0.015em]">
+        {/* 글자는 사진에서 하늘 아래 어두운 숲 띠(위에서 39~60%)에 맞춘다. */}
+        <div className="absolute inset-x-0 top-[max(26vw,39%)] px-5 text-center text-[#fff3d9] [text-shadow:0_1px_20px_rgb(14_20_6/0.55)]">
+          <h1 className="font-serif text-[clamp(2.125rem,4.5vw,4.25rem)] leading-[1.22] font-bold tracking-[-0.015em]">
             혼치바 & <br className="md:hidden" />
             아메리칸 마스터스
           </h1>
-          <p className="mt-2 font-sans text-[clamp(1.375rem,2.5vw,2.125rem)] leading-snug font-normal tracking-[-0.02em] md:mt-3">
+          <p className="mt-2 font-sans text-[clamp(1.375rem,2.5vw,2.25rem)] leading-snug font-normal tracking-[-0.02em] text-[#f3d9a0] md:mt-3">
             세 개의 골프장, 하나의 회원권
           </p>
           <p className="mt-2 font-sans text-[0.9375rem] leading-relaxed font-medium md:mt-3 md:text-[1.0625rem]">
@@ -106,15 +107,16 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="on-dark container-x relative pb-10 md:pb-14">
-          <div className="flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/membership" className="btn btn-white">
-              회원권과 가격 보기
-            </Link>
-            <a href={contact.membership.href} className="btn btn-pine">
-              상담 {contact.membership.tel}
-            </a>
-          </div>
+        <div className="on-dark absolute inset-x-0 bottom-8 flex flex-col justify-center gap-3 px-5 sm:flex-row md:bottom-12">
+          <Link href="/membership" className="btn bg-[#fff3d9] text-pine hover:bg-white">
+            회원권과 가격 보기
+          </Link>
+          <a
+            href={contact.membership.href}
+            className="btn border border-[#fff3d9]/70 bg-[#12210f]/60 text-[#fff3d9] hover:bg-[#12210f]"
+          >
+            상담 {contact.membership.tel}
+          </a>
         </div>
       </section>
 

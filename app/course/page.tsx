@@ -7,7 +7,7 @@ import central from "@/public/images/course-central.webp";
 import east from "@/public/images/course-east.webp";
 import courseMap from "@/public/images/course-map.webp";
 import west from "@/public/images/course-west.webp";
-import heroImage from "@/public/images/scenery-4.webp";
+import heroImage from "@/public/images/course-pond.webp";
 
 export const metadata = pageMeta(
   "코스",
@@ -31,7 +31,8 @@ export default function CoursePage() {
         }
         lead="사계절의 자연미와 경치로 둘러싸인 혼치바 컨트리클럽은 1970년 홋치 아키라(Akira Hocchi)의 설계로 개장했습니다. 전략적으로 배치된 연못과 벙커가 조화를 이루어 플레이어의 지성과 감성을 자극합니다."
         image={heroImage}
-        alt="벙커와 솔숲에 둘러싸인 혼치바 컨트리클럽 그린"
+        alt="연못 너머 숲 사이로 보이는 중코스 3번 홀 그린"
+        position="center 68%"
       />
 
       <section className="on-dark bg-pine text-white">
