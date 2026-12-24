@@ -4,8 +4,8 @@ import PageTop from "@/components/PageTop";
 import Section from "@/components/Section";
 import SiteLink from "@/components/SiteLink";
 import { contact, officialSites, pageMeta } from "@/lib/site";
-import accessMap from "@/public/images/access-map.jpg";
-import heroImage from "@/public/images/scenery-5.jpg";
+import accessMap from "@/public/images/access-map.webp";
+import heroImage from "@/public/images/sunrise.webp";
 
 export const metadata = pageMeta(
   "예약과 오시는 길",
@@ -49,11 +49,11 @@ export default function ReservationPage() {
         <div className="border-t-2 border-pine">
           <div className="border-b border-rule pt-7 pb-10">
             <h3 className="title-3 text-pine">혼치바 컨트리클럽</h3>
-            <p className="text-base text-body">{contact.clubAddress}</p>
+            <p className="font-sans text-base text-body">{contact.clubAddress}</p>
             <div className="mt-7 grid gap-x-10 gap-y-9 md:grid-cols-2">
               <div>
-                <h4 className="font-semibold">공식 홈페이지에서 직접 예약</h4>
-                <p className="mt-1 text-base text-body">
+                <h4 className="font-sans font-bold">공식 홈페이지에서 직접 예약</h4>
+                <p className="mt-1 font-sans text-base text-body">
                   혼치바 컨트리클럽 공식 홈페이지의 온라인 예약을 이용합니다. 웹회원 등록이
                   필요합니다.
                 </p>
@@ -62,8 +62,8 @@ export default function ReservationPage() {
                 </SiteLink>
               </div>
               <div>
-                <h4 className="font-semibold">전화로 예약</h4>
-                <p className="mt-1 text-base text-body">한국어 회원전용 고객센터</p>
+                <h4 className="font-sans font-bold">전화로 예약</h4>
+                <p className="mt-1 font-sans text-base text-body">한국어 회원전용 고객센터</p>
                 <a
                   href={contact.honchiba.href}
                   className="phone mt-2 inline-block text-[2.25rem] leading-tight text-pine hover:text-fairway"
@@ -81,7 +81,7 @@ export default function ReservationPage() {
             >
               <div>
                 <h3 className="title-3 text-pine">{c.name}</h3>
-                <p className="text-base text-body">{c.address}</p>
+                <p className="font-sans text-base text-body">{c.address}</p>
                 <p className="mt-2 flex flex-wrap gap-x-7 gap-y-1">
                   <Link href={c.href} className="link">
                     클럽 안내
@@ -92,8 +92,8 @@ export default function ReservationPage() {
                 </p>
               </div>
               <div>
-                <h4 className="font-semibold">전화로 예약</h4>
-                <p className="mt-1 text-base text-body">한국어 상담 고객센터</p>
+                <h4 className="font-sans font-bold">전화로 예약</h4>
+                <p className="mt-1 font-sans text-base text-body">한국어 상담 고객센터</p>
                 <a
                   href={contact.usClubs.href}
                   className="phone mt-2 inline-block text-[2.25rem] leading-tight text-pine hover:text-fairway"

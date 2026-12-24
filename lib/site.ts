@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://honchibacc.com";
+export const SITE_BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export const brand = {
   ko: "혼치바 & 아메리칸 마스터스",

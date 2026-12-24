@@ -24,10 +24,10 @@ export default function MembershipTypes({ level = "h3" }: { level?: "h2" | "h3" 
         {types.map((t) => (
           <div key={t.name} className={`px-7 py-9 sm:px-10 sm:py-12 ${t.className}`}>
             <Name className="title-2">{t.name}</Name>
-            <p className="mt-10 font-display text-[clamp(2.75rem,5.4vw,4.25rem)] leading-none tracking-[-0.03em] sm:mt-16">
+            <p className="mt-10 font-serif text-[clamp(2.625rem,5.2vw,4rem)] leading-none font-bold tracking-[-0.035em] sm:mt-16">
               {t.price}
             </p>
-            <ul className={`mt-8 border-t pt-5 text-lg ${t.rule}`}>
+            <ul className={`mt-8 border-t pt-5 font-sans text-lg ${t.rule}`}>
               {t.lines.map((l) => (
                 <li key={l}>{l}</li>
               ))}
@@ -35,7 +35,7 @@ export default function MembershipTypes({ level = "h3" }: { level?: "h2" | "h3" 
           </div>
         ))}
       </div>
-      <p className="mt-5 text-base text-body">
+      <p className="mt-5 font-sans text-base text-body">
         두 회원권 모두 평생 회원권입니다. 판매가격에 입회비가 포함되며, 명의개서료 110만원은
         별도입니다.
       </p>

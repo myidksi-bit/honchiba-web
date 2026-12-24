@@ -6,7 +6,7 @@ import Section from "@/components/Section";
 import { familyDiscount } from "@/lib/familyClubs";
 import { contact, pageMeta } from "@/lib/site";
 import lvLake from "@/public/images/lv-lake.webp";
-import pvIsland from "@/public/images/pv-island.webp";
+import pvAerial from "@/public/images/pv-aerial.webp";
 
 export const metadata = pageMeta(
   "회원권",
@@ -64,8 +64,8 @@ const familyPhotos = [
   },
   {
     href: "/family-cc#pvcc",
-    image: pvIsland,
-    alt: "팜밸리 컨트리클럽의 아일랜드 그린",
+    image: pvAerial,
+    alt: "야자수가 늘어선 팜밸리 컨트리클럽 페어웨이",
     name: "팜밸리 컨트리클럽",
     place: "미국 캘리포니아",
   },
@@ -121,7 +121,7 @@ export default function MembershipPage() {
                 />
               </div>
               <h3 className="title-3 mt-4 text-pine">{c.name}</h3>
-              <p className="text-body">{c.place}</p>
+              <p className="font-sans text-base text-body">{c.place}</p>
               <Link href={c.href} className="link mt-1 inline-block">
                 코스와 시설 보기
               </Link>
@@ -131,7 +131,7 @@ export default function MembershipPage() {
       </Section>
 
       <Section id="benefits" title="회원 혜택" tone="mist">
-        <h3 className="title-3 text-pine">회원전용특전</h3>
+        <h3 className="title-4 text-pine">회원전용특전</h3>
         <table className="card-table mt-5">
           <thead>
             <tr>
@@ -151,7 +151,7 @@ export default function MembershipPage() {
           </tbody>
         </table>
 
-        <h3 className="title-3 mt-14 text-pine">기본혜택</h3>
+        <h3 className="title-4 mt-14 text-pine">기본혜택</h3>
         <ul className="mt-5 border-t-2 border-pine">
           {basics.map((b) => (
             <li key={b} className="border-b border-rule py-4">
@@ -166,7 +166,7 @@ export default function MembershipPage() {
         title="요금 안내"
         lead="2027년 1월 1일 기준 금액이며, 골프장 운영기준에 따라 변동됩니다."
       >
-        <h3 className="title-3 text-pine">1일 요금</h3>
+        <h3 className="title-4 text-pine">1일 요금</h3>
         <table className="card-table mt-5">
           <thead>
             <tr>
@@ -178,19 +178,19 @@ export default function MembershipPage() {
           <tbody>
             <tr>
               <th scope="row">주중</th>
-              <td className="font-display text-2xl text-pine">8,100엔</td>
+              <td className="font-serif text-2xl font-bold text-pine">8,100엔</td>
               <td className="text-lg text-body">13,000엔</td>
             </tr>
             <tr>
               <th scope="row">주말·공휴일</th>
-              <td className="font-display text-2xl text-pine">10,200엔</td>
+              <td className="font-serif text-2xl font-bold text-pine">10,200엔</td>
               <td className="text-lg text-body">19,000엔</td>
             </tr>
           </tbody>
         </table>
-        <p className="mt-3 text-base text-body">그린피 18홀과 카트피(4인승)가 포함된 금액입니다.</p>
+        <p className="mt-3 font-sans text-base text-body">그린피 18홀과 카트피(4인승)가 포함된 금액입니다.</p>
 
-        <h3 className="title-3 mt-14 text-pine">왕복 픽업 서비스</h3>
+        <h3 className="title-4 mt-14 text-pine">왕복 픽업 서비스</h3>
         <table className="card-table mt-5">
           <thead>
             <tr>
@@ -202,13 +202,13 @@ export default function MembershipPage() {
           <tbody>
             <tr>
               <th scope="row">나리타 ↔ 혼치바</th>
-              <td className="font-display text-2xl text-pine">11,000엔</td>
+              <td className="font-serif text-2xl font-bold text-pine">11,000엔</td>
               <td className="text-lg text-body">서비스 없음</td>
             </tr>
           </tbody>
         </table>
 
-        <h3 className="title-3 mt-14 text-pine">불포함사항</h3>
+        <h3 className="title-4 mt-14 text-pine">불포함사항</h3>
         <p className="mt-3 text-body">
           왕복 항공권, 주류 및 음료, 여행자 보험, 개인 교통비용, 단독 픽업비용
         </p>
@@ -221,10 +221,10 @@ export default function MembershipPage() {
               key={s.title}
               className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-rule py-5 sm:grid-cols-[3rem_11rem_1fr]"
             >
-              <span aria-hidden className="font-display text-2xl leading-8 text-fairway">
+              <span aria-hidden className="font-serif text-2xl leading-8 font-bold text-fairway">
                 {i + 1}
               </span>
-              <h3 className="text-lg font-semibold text-pine">{s.title}</h3>
+              <h3 className="font-sans text-lg font-bold text-pine">{s.title}</h3>
               <p className="col-start-2 text-body sm:col-start-3">{s.text}</p>
             </li>
           ))}

@@ -6,10 +6,10 @@ import bbq from "@/public/images/bbq.jpg";
 import bbq2 from "@/public/images/bbq-2.jpg";
 import bbq3 from "@/public/images/bbq-3.jpg";
 import bbq4 from "@/public/images/bbq-4.jpg";
-import heroImage from "@/public/images/cottage-10.jpg";
+import heroImage from "@/public/images/cottage-dusk.webp";
 import cottage2 from "@/public/images/cottage-2.jpg";
 import cottage3 from "@/public/images/cottage-3.jpg";
-import cottage4 from "@/public/images/cottage-4.jpg";
+import cottage4 from "@/public/images/cottage-4.webp";
 import cottage5 from "@/public/images/cottage-5.jpg";
 import cottage6 from "@/public/images/cottage-6.jpg";
 import cottage7 from "@/public/images/cottage-7.jpg";
@@ -101,7 +101,7 @@ export default function CottagePage() {
         lead={
           <>
             <p>동반자와 함께하는 저녁 바비큐.</p>
-            <p className="mt-4 font-semibold text-pine">2인 세트 10,000엔 (별도)</p>
+            <p className="mt-4 font-bold text-pine">2인 세트 10,000엔 (별도)</p>
             <p>돼지고기·쌈채소·숯불이 포함됩니다.</p>
           </>
         }

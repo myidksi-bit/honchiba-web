@@ -17,7 +17,7 @@ export default function PageTop({ title, lead, image, alt = "", position, tabs }
       {tabs && <ClubTabs />}
       <div className="container-x grid items-end gap-x-10 gap-y-5 pt-12 pb-10 lg:grid-cols-12 lg:pt-20 lg:pb-14">
         <h1 className="title-1 text-pine lg:col-span-7">{title}</h1>
-        {lead && <p className="max-w-xl text-body lg:col-span-5 lg:pb-2">{lead}</p>}
+        {lead && <p className="max-w-xl font-sans text-body lg:col-span-5 lg:pb-2">{lead}</p>}
       </div>
       {image && (
         <div className="relative mx-auto h-[clamp(230px,40vw,600px)] w-full max-w-[1680px] overflow-hidden bg-mist">

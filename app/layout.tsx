@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import "@fontsource/hahmlet/400.css";
+import "@fontsource/noto-serif-kr/400.css";
+import "@fontsource/noto-serif-kr/600.css";
+import "@fontsource/noto-serif-kr/700.css";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";

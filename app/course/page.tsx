@@ -3,11 +3,11 @@ import HoleChart from "@/components/HoleChart";
 import PageTop from "@/components/PageTop";
 import { courses, teeNames } from "@/lib/course";
 import { pageMeta } from "@/lib/site";
-import central from "@/public/images/course-central.jpg";
-import east from "@/public/images/course-east.jpg";
-import courseMap from "@/public/images/course-map.jpg";
-import west from "@/public/images/course-west.jpg";
-import heroImage from "@/public/images/scenery-4.jpg";
+import central from "@/public/images/course-central.webp";
+import east from "@/public/images/course-east.webp";
+import courseMap from "@/public/images/course-map.webp";
+import west from "@/public/images/course-west.webp";
+import heroImage from "@/public/images/scenery-4.webp";
 
 export const metadata = pageMeta(
   "코스",
@@ -37,7 +37,7 @@ export default function CoursePage() {
       <section className="on-dark bg-pine text-white">
         <div className="container-x py-16 lg:py-24">
           <h2 className="title-2">홀별 거리</h2>
-          <p className="mt-3 max-w-2xl text-white/80">
+          <p className="mt-3 max-w-2xl font-sans text-white/80">
             막대에 마우스를 올리거나 누르면 홀별 PAR와 거리를 볼 수 있습니다. 티를 바꾸면 막대
             길이도 함께 바뀝니다.
           </p>
@@ -66,7 +66,7 @@ export default function CoursePage() {
                 <tr key={c.id}>
                   <th scope="row">{c.ko}</th>
                   {c.tees.map((t) => (
-                    <td key={t.name} className="font-display text-base text-pine sm:text-xl">
+                    <td key={t.name} className="font-serif text-base font-semibold text-pine sm:text-xl">
                       {t.yards[9][0].toLocaleString("ko-KR")}
                     </td>
                   ))}
@@ -75,7 +75,7 @@ export default function CoursePage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-base text-body">
+        <p className="mt-3 font-sans text-base text-body">
           각 코스 PAR 36. 단위는 야드, BG 그린 기준입니다. 두 그린(BG·CY) 모두 벤트그린입니다.
         </p>
       </section>
@@ -97,14 +97,14 @@ export default function CoursePage() {
               <div className="lg:col-span-6">
                 <h2 className="title-2 text-pine">{c.ko}</h2>
                 <p className="mt-4 max-w-lg text-body">{c.text}</p>
-                <p className="mt-4 font-semibold text-pine">
+                <p className="mt-4 font-sans font-bold text-pine">
                   9홀, PAR {c.par[9]}, BACK {c.tees[0].yards[9][0].toLocaleString("ko-KR")}야드
                 </p>
               </div>
             </div>
 
             <details className="group mt-10 border-t-2 border-pine">
-              <summary className="flex cursor-pointer list-none items-center justify-between border-b border-rule py-4 font-semibold text-pine [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between border-b border-rule py-4 font-sans font-bold text-pine [&::-webkit-details-marker]:hidden">
                 {c.ko} 스코어카드
                 <span className="text-base font-medium text-fairway">
                   <span className="group-open:hidden">펼치기</span>
@@ -150,7 +150,7 @@ export default function CoursePage() {
                   </tbody>
                 </table>
               </div>
-              <p className="mt-3 text-base text-body">
+              <p className="mt-3 font-sans text-base text-body">
                 각 칸의 위는 BG 그린, 아래는 CY 그린 기준 거리(야드)입니다.
               </p>
             </details>
@@ -160,7 +160,7 @@ export default function CoursePage() {
 
       <section id="map" className="container-x py-16 lg:py-24">
         <h2 className="title-2 text-pine">전체 코스 지도</h2>
-        <p className="mt-3 text-body">
+        <p className="mt-3 font-sans text-body">
           EAST는 동코스, CENTRAL은 중코스, WEST는 서코스입니다.
         </p>
         <Image

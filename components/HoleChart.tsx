@@ -29,7 +29,7 @@ export default function HoleChart({ tees = false }: { tees?: boolean }) {
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-        <p className="font-display text-[clamp(1.375rem,2.4vw,1.875rem)] leading-snug tracking-[-0.02em] text-white">
+        <p className="font-serif text-[clamp(1.375rem,2.4vw,1.875rem)] leading-snug font-semibold tracking-[-0.02em] text-white">
           {now.ko} {now.hi + 1}번 홀
           <span className="ml-4 whitespace-nowrap text-flag">
             PAR {now.par}, {yards(now.ci, now.hi)}야드
@@ -90,15 +90,15 @@ export default function HoleChart({ tees = false }: { tees?: boolean }) {
                 );
               })}
             </div>
-            <div aria-hidden className="mt-2 hidden sm:flex">
+            <div aria-hidden className="mt-2 hidden font-sans sm:flex">
               {c.par.slice(0, 9).map((_, hi) => (
                 <span key={hi} className="flex-1 text-center text-sm text-white/65">
                   {hi + 1}
                 </span>
               ))}
             </div>
-            <p className="mt-3 font-display text-lg text-white sm:mt-5 sm:text-2xl">{c.ko}</p>
-            <p className="text-sm text-white/75 tabular-nums sm:text-base">
+            <p className="mt-3 font-serif text-lg font-semibold text-white sm:mt-5 sm:text-2xl">{c.ko}</p>
+            <p className="font-sans text-sm text-white/75 tabular-nums sm:text-base">
               PAR {c.par[9]},{" "}
               <span className="whitespace-nowrap">
                 {courses[ci].tees[tee].yards[9][0].toLocaleString("ko-KR")}야드

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import Logo from "@/components/Logo";
 import SiteLink from "@/components/SiteLink";
 import { brand, clubPages, contact, nav, officialSites } from "@/lib/site";
 
@@ -65,15 +66,17 @@ export default function Header() {
           ))}
         </div>
       </nav>
-      <div className="container-x flex h-[72px] items-center justify-between">
-        <Link
-          href="/"
-          className="font-display text-[1.1875rem] leading-none tracking-[-0.02em] whitespace-nowrap text-pine sm:text-[1.375rem]"
-        >
-          {brand.ko}
+      <div className="container-x flex h-[76px] items-center justify-between lg:h-[100px]">
+        <Link href="/" aria-label={`${brand.ko} 첫 화면`} className="flex items-center gap-3 lg:gap-4">
+          <Logo white={overSky} className="h-[58px] w-auto lg:h-[80px]" />
+          <span
+            className="font-sans text-[clamp(0.6875rem,3.1vw,0.9375rem)] leading-tight font-semibold tracking-[0.01em] whitespace-nowrap text-pine xl:text-[1.0625rem]"
+          >
+            {brand.en}
+          </span>
         </Link>
 
-        <nav aria-label="주 메뉴" className="hidden items-center gap-9 lg:flex">
+        <nav aria-label="주 메뉴" className="hidden items-center gap-6 lg:flex xl:gap-9">
           {nav.map((item) =>
             "children" in item ? (
               <div
@@ -164,13 +167,13 @@ export default function Header() {
         id="mobile-menu"
         aria-label="전체 메뉴"
         hidden={!open}
-        className="max-h-[calc(100dvh-112px)] overflow-y-auto border-t border-rule bg-white lg:hidden"
+        className="max-h-[calc(100dvh-116px)] overflow-y-auto border-t border-rule bg-white lg:hidden"
       >
         <ul className="container-x pt-4 pb-8">
           {nav.map((item) =>
             "children" in item ? (
               <li key={item.label} className="border-b border-rule py-4">
-                <p className="font-display text-xl text-pine">{item.label}</p>
+                <p className="font-serif text-xl font-semibold text-pine">{item.label}</p>
                 <ul className="mt-1 grid grid-cols-2">
                   {item.children.map((c) => (
                     <li key={c.href}>
@@ -190,7 +193,7 @@ export default function Header() {
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="block py-4 font-display text-xl text-pine"
+                  className="block py-4 font-serif text-xl font-semibold text-pine"
                 >
                   {item.label}
                 </Link>

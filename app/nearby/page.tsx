@@ -9,12 +9,12 @@ import jun from "@/public/images/nearby-jun.jpg";
 import makuhari from "@/public/images/nearby-makuhari.jpg";
 import museum from "@/public/images/nearby-museum.jpg";
 import museumHall from "@/public/images/nearby-museum-hall.jpg";
-import sakai from "@/public/images/nearby-sakai.jpg";
+import sakai from "@/public/images/nearby-sakai.webp";
 import showanomori from "@/public/images/nearby-showanomori.jpg";
 import unimo from "@/public/images/nearby-unimo.jpg";
-import yamatoSushi from "@/public/images/nearby-yamatosushi.jpg";
+import yamatoSushi from "@/public/images/nearby-yamatosushi.webp";
 import yubune from "@/public/images/nearby-yubune.jpg";
-import yuranosato from "@/public/images/nearby-yuranosato.jpg";
+import yuranosato from "@/public/images/nearby-yuranosato.webp";
 import zooElephant from "@/public/images/nearby-zoo-elephant.jpg";
 import zooGiraffe from "@/public/images/nearby-zoo-giraffe.jpg";
 
@@ -278,21 +278,21 @@ export default function NearbyPage() {
           <section key={g.id} id={g.id} className="grid gap-x-10 gap-y-8 pt-16 lg:grid-cols-12 lg:pt-24">
             <div className="lg:col-span-3">
               <h2 className="title-2 text-pine">{g.ko}</h2>
-              {g.lead && <p className="mt-2 text-body">{g.lead}</p>}
+              {g.lead && <p className="mt-2 font-sans text-base text-body">{g.lead}</p>}
             </div>
             <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:col-span-9">
               {g.places.map((p) => (
                 <article key={p.name}>
                   <PlacePhotos photos={p.photos} />
                   <h3 className="title-3 mt-5 text-pine">{p.name}</h3>
-                  <p className="font-semibold text-fairway">{p.access}</p>
-                  <div className="mt-3 space-y-2 text-base text-body">
+                  <p className="font-sans text-base font-semibold text-fairway">{p.access}</p>
+                  <div className="mt-3 space-y-2 text-base leading-[1.75] text-body">
                     {p.text.map((t) => (
                       <p key={t}>{t}</p>
                     ))}
                   </div>
                   {p.points && (
-                    <ul className="mt-3 list-disc space-y-1 pl-5 text-base marker:text-fairway">
+                    <ul className="mt-3 list-disc space-y-1 pl-5 font-sans text-base marker:text-fairway">
                       {p.points.map((pt) => (
                         <li key={pt}>{pt}</li>
                       ))}
@@ -305,7 +305,7 @@ export default function NearbyPage() {
         ))}
       </div>
 
-      <p className="container-x pt-6 pb-20 text-base text-body">
+      <p className="container-x pt-6 pb-20 font-sans text-base text-body">
         운영 정보는 제공자료 기준으로 현지 사정에 따라 달라질 수 있습니다.
       </p>
     </>

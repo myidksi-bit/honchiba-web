@@ -8,27 +8,37 @@
   --color-mist: #eef3f0;
   --color-rule: #cfdad4;
   --color-ink: #17211c;
-  --color-body: #46554d;
+  --color-body: #3c4943;
   --color-gold: #cdb27c;
   --color-coal: #151615;
   --color-flag: #f3c93f;
-  --font-display: "Hahmlet", "Noto Serif KR", serif;
+  --font-serif: "Noto Serif KR", "Nanum Myeongjo", Batang, serif;
   --font-sans: "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 8.5rem;
+  scroll-padding-top: 9.5rem;
 }
 
+/* 읽는 글은 명조, 찾는 글(메뉴·표·버튼·캡션)은 고딕. 제목은 명조 볼드, 바로 아래 설명은 고딕으로 받는다. */
 body {
   background: #fff;
   color: var(--color-ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: 1.0625rem;
-  line-height: 1.75;
+  line-height: 1.85;
+  letter-spacing: -0.012em;
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+nav,
+table,
+figcaption,
+button {
+  font-family: var(--font-sans);
+  letter-spacing: -0.005em;
 }
 
 :focus-visible {
@@ -59,31 +69,40 @@ body {
   .title-1,
   .title-2,
   .title-3 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
   .title-1 {
-    font-size: clamp(2.375rem, 4.6vw, 3.75rem);
-    line-height: 1.24;
+    font-size: clamp(2.125rem, 4.2vw, 3.375rem);
+    line-height: 1.32;
   }
   .title-2 {
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    line-height: 1.35;
+    font-weight: 600;
+    font-size: clamp(1.625rem, 2.7vw, 2.25rem);
+    line-height: 1.42;
   }
   .title-3 {
-    font-size: clamp(1.3125rem, 1.8vw, 1.5rem);
-    line-height: 1.45;
+    font-size: clamp(1.25rem, 1.7vw, 1.4375rem);
+    line-height: 1.5;
+  }
+  .title-4 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+    letter-spacing: -0.015em;
   }
   .phone {
-    font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.02em;
     white-space: nowrap;
   }
 
   .btn {
-    @apply inline-flex min-h-13 items-center justify-center px-7 text-base font-semibold transition-colors;
+    @apply inline-flex min-h-13 items-center justify-center px-7 font-sans text-base font-semibold transition-colors;
   }
   .btn-pine {
     @apply bg-pine text-white hover:bg-pine-soft;
@@ -95,7 +114,7 @@ body {
     @apply border border-pine/35 text-pine hover:border-pine hover:bg-pine hover:text-white;
   }
   .link {
-    @apply font-semibold text-fairway underline decoration-fairway/35 underline-offset-[6px] hover:decoration-fairway;
+    @apply font-sans text-base font-semibold text-fairway underline decoration-fairway/35 underline-offset-[6px] hover:decoration-fairway;
   }
 
   /* 스코어카드처럼 가로줄로만 나눈 표 */

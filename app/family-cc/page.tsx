@@ -43,7 +43,7 @@ export default function FamilyCcPage() {
             <div className="grid gap-x-10 gap-y-5 py-12 lg:grid-cols-12 lg:py-16">
               <div className="lg:col-span-5">
                 <h2 className="title-2 text-pine">{c.ko}</h2>
-                <p className="text-body">{c.location}</p>
+                <p className="font-sans text-body">{c.location}</p>
               </div>
               <div className="lg:col-span-7">
                 <p>{c.intro}</p>
@@ -73,7 +73,7 @@ export default function FamilyCcPage() {
               회원권과 가격 보기
             </Link>
           </p>
-          <p className="mt-8 text-base text-body">
+          <p className="mt-8 font-sans text-base text-body">
             클럽 정보는 각 클럽 공식 소개 자료 기준이며, 시설 운영과 이용 조건은 현지 사정에 따라
             달라질 수 있습니다.
           </p>

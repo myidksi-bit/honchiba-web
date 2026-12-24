@@ -8,10 +8,10 @@ import lvFairway from "@/public/images/lv-fairway.webp";
 import lvFountain from "@/public/images/lv-fountain.webp";
 import lvLake from "@/public/images/lv-lake.webp";
 import lvWynn from "@/public/images/lv-wynn.webp";
+import pvAerial from "@/public/images/pv-aerial.webp";
 import pvFairway from "@/public/images/pv-fairway.webp";
-import pvIsland from "@/public/images/pv-island.webp";
+import pvLake from "@/public/images/pv-lake.webp";
 import pvPool from "@/public/images/pv-pool.webp";
-import pvSign from "@/public/images/pv-sign.webp";
 
 // 출처: 패밀리CC 소개자료(LVCC·PVCC, 26.10.20), 카탈로그 26.12.21
 
@@ -98,11 +98,11 @@ export const familyClubs: FamilyClub[] = [
     ko: "팜밸리 컨트리클럽",
     location: "캘리포니아주 팜데저트",
     site: officialSites.pvcc.href,
-    cover: { src: pvIsland, alt: "호수에 둘러싸인 아일랜드 그린과 야자수" },
+    cover: { src: pvAerial, alt: "산맥을 배경으로 야자수가 늘어선 팜밸리 컨트리클럽 페어웨이" },
     photos: [
       { src: pvFairway, alt: "야자수가 늘어선 팜밸리 컨트리클럽 페어웨이" },
       { src: pvPool, alt: "야자수에 둘러싸인 수영장" },
-      { src: pvSign, alt: "팜밸리 컨트리클럽 입구 석조 사인", position: "left center" },
+      { src: pvLake, alt: "호수와 야자수가 어우러진 팜밸리 컨트리클럽 코스" },
     ],
     stats: [
       { value: "1984 / 85", label: "클럽 연혁 / 코스 개장" },

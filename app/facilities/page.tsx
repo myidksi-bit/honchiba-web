@@ -5,15 +5,15 @@ import { pageMeta } from "@/lib/site";
 import cart from "@/public/images/cart.jpg";
 import cart1 from "@/public/images/cart-1.jpg";
 import compeRoom from "@/public/images/compe-room.jpg";
-import drivingRange from "@/public/images/driving-range.jpg";
+import drivingRange from "@/public/images/driving-range.webp";
 import entrance from "@/public/images/entrance.jpg";
 import food from "@/public/images/food.jpg";
 import lobby from "@/public/images/lobby.jpg";
 import locker from "@/public/images/locker.jpg";
 import proshop from "@/public/images/proshop.jpg";
 import restaurant from "@/public/images/restaurant.jpg";
-import restaurant1 from "@/public/images/restaurant-1.jpg";
-import heroImage from "@/public/images/hero.jpg";
+import restaurant1 from "@/public/images/restaurant-1.webp";
+import heroImage from "@/public/images/hero.webp";
 
 export const metadata = pageMeta(
   "시설",

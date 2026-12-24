@@ -6,14 +6,14 @@ import MembershipTypes from "@/components/MembershipTypes";
 import SiteLink from "@/components/SiteLink";
 import { courses } from "@/lib/course";
 import { contact, officialSites } from "@/lib/site";
-import accessMap from "@/public/images/access-map.jpg";
-import cottage from "@/public/images/cottage-10.jpg";
-import clubhouse from "@/public/images/hero.jpg";
+import accessMap from "@/public/images/access-map.webp";
+import cottage from "@/public/images/cottage-dusk.webp";
+import clubhouse from "@/public/images/hero.webp";
 import homeLarge from "@/public/images/home-2880.webp";
 import homeMedium from "@/public/images/home-1920.webp";
 import homeMobile from "@/public/images/home-mobile.webp";
 import lvLake from "@/public/images/lv-lake.webp";
-import pvIsland from "@/public/images/pv-island.webp";
+import pvAerial from "@/public/images/pv-aerial.webp";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -58,9 +58,9 @@ function FamilyClub({
         />
       </div>
       <h3 className="title-3 mt-6 text-pine">{name}</h3>
-      <p className="text-body">{place}</p>
+      <p className="font-sans text-base text-body">{place}</p>
       <p className="mt-3 max-w-md">{text}</p>
-      <p className="mt-3 font-semibold text-pine">그린피 50% 할인</p>
+      <p className="mt-3 font-sans font-bold text-pine">그린피 50% 할인</p>
       <p className="mt-3 flex flex-wrap gap-x-7 gap-y-2">
         <Link href={href} className="link">
           클럽 자세히 보기
@@ -76,10 +76,14 @@ function FamilyClub({
 export default function Home() {
   return (
     <>
-      <section className="relative -mt-[72px] flex min-h-[max(730px,calc(100svh-40px))] md:min-h-[max(780px,calc(100svh-40px))] xl:min-h-[max(620px,calc(100svh-40px))] flex-col justify-between overflow-hidden bg-[#6fbdf9]">
+      <section className="relative -mt-[76px] flex min-h-[max(750px,calc(100svh-40px))] md:min-h-[max(780px,calc(100svh-40px))] xl:min-h-[max(620px,calc(100svh-40px))] flex-col justify-between overflow-hidden bg-[#6fbdf9] lg:-mt-[100px]">
         <picture className="absolute inset-0">
           <source media="(max-width: 767px)" srcSet={homeMobile.src} />
-          <source media="(max-width: 1440px)" srcSet={homeMedium.src} />
+          <source
+            media="(min-width: 768px)"
+            srcSet={`${homeMedium.src} 1920w, ${homeLarge.src} 2880w`}
+            sizes="100vw"
+          />
           <img
             src={homeLarge.src}
             alt="이른 아침의 혼치바 컨트리클럽 그린과 노란 깃발, 솔숲"
@@ -88,21 +92,22 @@ export default function Home() {
           />
         </picture>
 
-        <div className="container-x relative pt-[88px] md:pt-[clamp(92px,11.5vh,150px)]">
-          <div className="md:ml-[40%] lg:ml-[43%]">
-            <h1 className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.22] tracking-[-0.03em] text-pine">
-              세 개의 골프장,
-              <br />
-              하나의 회원권
-            </h1>
-            <p className="mt-4 max-w-md font-medium text-pine md:mt-5 md:text-lg">
-              혼치바 컨트리클럽을 평생 내 골프장처럼. 라스베가스와 팜밸리까지 함께 누리세요.
-            </p>
-          </div>
+        <div className="container-x relative pt-[78px] text-center text-pine lg:pt-[clamp(102px,14vh,170px)]">
+          <h1 className="font-serif text-[clamp(2.125rem,4.5vw,4rem)] leading-[1.22] font-bold tracking-[-0.015em]">
+            혼치바 & <br className="md:hidden" />
+            아메리칸 마스터스
+          </h1>
+          <p className="mt-2 font-sans text-[clamp(1.375rem,2.5vw,2.125rem)] leading-snug font-normal tracking-[-0.02em] md:mt-3">
+            세 개의 골프장, 하나의 회원권
+          </p>
+          <p className="mt-2 font-sans text-[0.9375rem] leading-relaxed font-medium md:mt-3 md:text-[1.0625rem]">
+            혼치바 컨트리클럽을 평생 내 골프장처럼, <br className="md:hidden" />
+            라스베가스와 팜밸리까지 함께 누리세요
+          </p>
         </div>
 
         <div className="on-dark container-x relative pb-10 md:pb-14">
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/membership" className="btn btn-white">
               회원권과 가격 보기
             </Link>
@@ -133,14 +138,14 @@ export default function Home() {
           <div className="mt-6 grid gap-x-10 gap-y-3 md:grid-cols-2">
             <div>
               <h2 className="title-2 text-pine">혼치바 컨트리클럽</h2>
-              <p className="text-body">일본 치바</p>
+              <p className="font-sans text-base text-body">일본 치바</p>
             </div>
             <div>
               <p className="max-w-xl">
                 1970년 개장한 27홀 골프장과 삼나무 코티지 7동. 나리타·하네다 공항에서 차량으로 약
                 50분 걸립니다.
               </p>
-              <p className="mt-3 font-semibold text-pine">회원 요금, 예약 횟수 제한 없음</p>
+              <p className="mt-3 font-sans font-bold text-pine">회원 요금, 예약 횟수 제한 없음</p>
               <p className="mt-3 flex flex-wrap gap-x-7 gap-y-2">
                 <Link href="/course" className="link">
                   코스 자세히 보기
@@ -164,8 +169,8 @@ export default function Home() {
             site={officialSites.lvcc.href}
           />
           <FamilyClub
-            image={pvIsland}
-            alt="호수에 둘러싸인 아일랜드 그린과 야자수가 있는 팜밸리 컨트리클럽"
+            image={pvAerial}
+            alt="산맥을 배경으로 야자수가 늘어선 팜밸리 컨트리클럽 페어웨이"
             name="팜밸리 컨트리클럽"
             place="미국 캘리포니아"
             text="코첼라밸리 팜데저트의 36홀. 챔피언십 코스와 쇼트 코스를 한곳에서 즐깁니다."
@@ -173,7 +178,7 @@ export default function Home() {
             site={officialSites.pvcc.href}
           />
         </div>
-        <p className="mt-8 text-base text-body">
+        <p className="mt-8 font-sans text-base text-body">
           패밀리CC 할인은 회원 비동반 게스트 요금 기준입니다.
         </p>
       </section>
@@ -181,7 +186,7 @@ export default function Home() {
       <section className="on-dark bg-pine text-white">
         <div className="container-x py-20 lg:py-28">
           <h2 className="title-2 max-w-3xl">27홀, 각기 다른 세 가지 라운드</h2>
-          <p className="mt-5 max-w-2xl text-white/80">
+          <p className="mt-5 max-w-2xl font-sans text-white/80">
             1970년 홋치 아키라(Akira Hocchi)의 설계로 개장했습니다. 막대는 각 홀의 길이입니다.
           </p>
           <div className="mt-12 lg:mt-16">
@@ -189,14 +194,14 @@ export default function Home() {
           </div>
           <div className="mt-8 hidden grid-cols-3 gap-x-8 md:grid">
             {courses.map((c) => (
-              <p key={c.id} className="text-base text-white/80">
+              <p key={c.id} className="text-base leading-[1.75] text-white/80">
                 {c.text}
               </p>
             ))}
           </div>
           <Link
             href="/course"
-            className="mt-10 inline-block font-semibold underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
+            className="mt-10 inline-block font-sans font-semibold underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
           >
             홀별 스코어카드와 코스 지도 보기
           </Link>
@@ -214,8 +219,8 @@ export default function Home() {
               key={b.title}
               className="grid gap-x-10 gap-y-1 border-b border-rule py-5 md:grid-cols-12"
             >
-              <dt className="text-lg font-semibold text-pine md:col-span-5">{b.title}</dt>
-              <dd className="text-body md:col-span-7">{b.text}</dd>
+              <dt className="font-serif text-lg font-bold text-pine md:col-span-5">{b.title}</dt>
+              <dd className="font-sans text-body md:col-span-7">{b.text}</dd>
             </div>
           ))}
         </dl>
