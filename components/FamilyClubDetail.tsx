@@ -3,116 +3,125 @@ import type { FamilyClub } from "@/lib/familyClubs";
 
 function InfoTable({ rows }: { rows: [string, string][] }) {
   return (
-    <div className="overflow-x-auto bg-white">
-      <table className="tbl">
-        <tbody>
-          {rows.map(([k, v]) => (
-            <tr key={k}>
-              <th className="w-32 whitespace-nowrap sm:w-40">{k}</th>
-              <td>{v}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <table className="card-table">
+      <tbody>
+        {rows.map(([k, v]) => (
+          <tr key={k}>
+            <th scope="row" className="w-28 sm:w-44">
+              {k}
+            </th>
+            <td className="break-words [overflow-wrap:anywhere]">{v}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 
-function SubTitle({ children }: { children: React.ReactNode }) {
-  return <h4 className="font-serif text-xl font-semibold text-forest">{children}</h4>;
-}
-
-/** 패밀리CC 소개자료 한 클럽 분량의 본문. 회원권 페이지와 패밀리CC 페이지에서 함께 쓴다. */
+/** 패밀리CC 소개자료 한 클럽 분량의 본문. */
 export default function FamilyClubDetail({ club }: { club: FamilyClub }) {
   return (
-    <div className="space-y-10">
-      <dl className="grid grid-cols-2 gap-px bg-forest/15 lg:grid-cols-4">
+    <div className="space-y-16">
+      <dl className="grid grid-cols-2 gap-x-8 gap-y-6 border-t-2 border-pine pt-6 lg:grid-cols-4">
         {club.stats.map((s) => (
-          <div key={s.value} className="bg-forest-deep px-5 py-5 text-ivory">
-            <dt className="font-serif text-2xl font-semibold text-[#e3c891]">{s.value}</dt>
-            <dd className="mt-1 text-xs text-ivory/75">{s.label}</dd>
+          <div key={s.value} className="flex flex-col-reverse justify-end">
+            <dt className="text-base text-body">{s.label}</dt>
+            <dd className="font-display text-2xl text-pine">{s.value}</dd>
           </div>
         ))}
       </dl>
 
-      <p className="max-w-4xl font-medium leading-relaxed text-ink">{club.intro}</p>
-
-      <div className="space-y-4">
-        <SubTitle>클럽 기본 정보</SubTitle>
-        <InfoTable rows={club.info} />
-      </div>
-
       {club.courses && (
-        <div className="space-y-4">
-          <SubTitle>서로 다른 매력의 2개 코스</SubTitle>
-          <div className="grid gap-5 md:grid-cols-2">
+        <div>
+          <h3 className="title-3 text-pine">서로 다른 매력의 2개 코스</h3>
+          <div className="mt-5 grid gap-x-10 border-t-2 border-pine md:grid-cols-2">
             {club.courses.map((c) => (
-              <div key={c.name} className="border border-forest/15 bg-white p-6">
-                <p className="font-semibold tracking-wide text-forest">{c.name}</p>
-                <p className="mt-1 text-sm font-medium text-brass">{c.spec}</p>
-                <p className="mt-4 text-[15px] leading-relaxed text-muted">{c.text}</p>
-                <p className="mt-4 text-xs text-muted">{c.note}</p>
+              <div key={c.name} className="border-b border-rule py-6">
+                <h4 className="text-lg font-semibold text-pine">{c.name}</h4>
+                <p className="text-body">{c.spec}</p>
+                <p className="mt-3">{c.text}</p>
+                <p className="mt-3 text-base text-body">{c.note}</p>
               </div>
             ))}
           </div>
         </div>
       )}
 
-      {club.sections.map((s) => (
-        <div key={s.title} className="space-y-3">
-          <SubTitle>{s.title}</SubTitle>
-          {s.text && <p className="max-w-4xl leading-relaxed text-muted">{s.text}</p>}
-          {s.bullets && (
-            <ul className="space-y-2 text-[15px] leading-relaxed text-muted">
-              {s.bullets.map((b) => (
-                <li key={b} className="flex gap-3">
-                  <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-brass" />
-                  {b}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      ))}
-
-      <div className="space-y-4">
-        <p className="eyebrow">Facilities &amp; Access</p>
-        <SubTitle>클럽하우스 및 주요 부대시설</SubTitle>
-        <InfoTable rows={club.facilities} />
+      <div className="grid gap-x-10 gap-y-10 md:grid-cols-2">
+        {club.sections.map((s) => (
+          <div key={s.title} className={club.sections.length === 1 ? "md:col-span-2" : ""}>
+            <h3 className="title-3 text-pine">{s.title}</h3>
+            {s.text && <p className="mt-3 text-body">{s.text}</p>}
+            {s.bullets && (
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-body marker:text-fairway">
+                {s.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
       </div>
 
-      <div className="space-y-4">
-        <SubTitle>위치약도</SubTitle>
-        <div className="grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_200px] lg:max-w-4xl">
-          <div className="overflow-hidden border border-forest/10 bg-white">
+      <div className="grid gap-x-6 gap-y-6 sm:grid-cols-3">
+        {club.photos.map((p) => (
+          <div key={p.alt} className="relative aspect-[3/2] overflow-hidden bg-mist">
             <Image
-              src={club.map.image}
-              alt={club.map.alt}
+              src={p.src}
+              alt={p.alt}
+              fill
               placeholder="blur"
-              sizes="(min-width: 1024px) 640px, (min-width: 640px) 60vw, 100vw"
-              className="h-auto w-full"
+              sizes="(min-width: 640px) 33vw, 100vw"
+              className="object-cover"
+              style={{ objectPosition: p.position ?? "center" }}
             />
           </div>
-          <div className="flex items-center gap-5 sm:flex-col sm:items-center sm:text-center">
-            <div className="w-32 shrink-0 border border-forest/10 bg-white p-2 sm:w-40">
-              <Image
-                src={club.map.qr}
-                alt={`${club.ko} 구글지도로 연결되는 QR코드`}
-                sizes="160px"
-                className="h-auto w-full"
-              />
-            </div>
-            <div>
-              <p className="text-sm text-muted">휴대폰 카메라로 스캔하면 구글지도로 연결됩니다.</p>
-              <a
-                href={club.map.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary mt-3 px-4 py-2 text-sm"
-              >
-                지도 바로가기
-              </a>
-            </div>
+        ))}
+      </div>
+
+      <div>
+        <h3 className="title-3 text-pine">클럽 기본 정보</h3>
+        <div className="mt-5">
+          <InfoTable rows={club.info} />
+        </div>
+      </div>
+
+      <div>
+        <h3 className="title-3 text-pine">클럽하우스 및 주요 부대시설</h3>
+        <div className="mt-5">
+          <InfoTable rows={club.facilities} />
+        </div>
+      </div>
+
+      <div>
+        <h3 className="title-3 text-pine">위치</h3>
+        <div className="mt-5 grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_220px]">
+          <Image
+            src={club.map.image}
+            alt={club.map.alt}
+            placeholder="blur"
+            sizes="(min-width: 768px) 66vw, 100vw"
+            className="h-auto w-full border border-rule"
+          />
+          <div>
+            <Image
+              src={club.map.qr}
+              alt={`${club.ko} 구글지도로 연결되는 QR코드`}
+              sizes="160px"
+              className="hidden h-auto w-40 border border-rule bg-white p-2 md:block"
+            />
+            <p className="hidden text-base text-body md:mt-3 md:block">
+              휴대폰 카메라로 스캔하면 구글지도로 연결됩니다.
+            </p>
+            <a
+              href={club.map.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-line w-full px-4 md:mt-4"
+            >
+              구글지도 열기
+              <span className="sr-only"> (새 창)</span>
+            </a>
           </div>
         </div>
       </div>

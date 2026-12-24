@@ -1,61 +1,119 @@
 @import "tailwindcss";
 
+/* 색은 혼치바 코스 사진에서 가져왔다: 솔숲, 페어웨이, 아침 안개, 깃발. */
 @theme {
-  --color-forest: #1d3a2c;
-  --color-forest-deep: #12261c;
-  --color-ivory: #f7f3ea;
-  --color-sand: #ebe4d3;
-  --color-brass: #a8854a;
-  --color-ink: #1b1d1a;
-  --color-muted: #5f6259;
-  --font-serif: var(--font-noto-serif), "Noto Serif KR", serif;
-  --font-sans: var(--font-noto-sans), "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --color-pine: #0f2f24;
+  --color-pine-soft: #1b4637;
+  --color-fairway: #1e6b43;
+  --color-mist: #eef3f0;
+  --color-rule: #cfdad4;
+  --color-ink: #17211c;
+  --color-body: #46554d;
+  --color-gold: #cdb27c;
+  --color-coal: #151615;
+  --color-flag: #f3c93f;
+  --font-display: "Hahmlet", "Noto Serif KR", serif;
+  --font-sans: "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 8.5rem;
 }
 
 body {
-  background: var(--color-ivory);
+  background: #fff;
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
   word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-fairway);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-flag);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
   }
-  .eyebrow {
-    @apply text-xs font-medium tracking-[0.25em] text-brass uppercase;
+
+  .title-1,
+  .title-2,
+  .title-3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
-  .h-display {
-    @apply font-serif text-3xl leading-snug font-semibold text-forest sm:text-4xl;
+  .title-1 {
+    font-size: clamp(2.375rem, 4.6vw, 3.75rem);
+    line-height: 1.24;
   }
+  .title-2 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.35;
+  }
+  .title-3 {
+    font-size: clamp(1.3125rem, 1.8vw, 1.5rem);
+    line-height: 1.45;
+  }
+  .phone {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
   .btn {
-    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-medium tracking-wide transition-colors;
+    @apply inline-flex min-h-13 items-center justify-center px-7 text-base font-semibold transition-colors;
   }
-  .btn-primary {
-    @apply bg-forest text-ivory hover:bg-forest-deep;
+  .btn-pine {
+    @apply bg-pine text-white hover:bg-pine-soft;
   }
-  .btn-brass {
-    @apply bg-brass text-white hover:brightness-95;
+  .btn-white {
+    @apply bg-white text-pine hover:bg-mist;
   }
-  .btn-ghost {
-    @apply border border-white/70 text-white hover:bg-white/10;
+  .btn-line {
+    @apply border border-pine/35 text-pine hover:border-pine hover:bg-pine hover:text-white;
   }
-  .tbl {
-    @apply w-full border-collapse text-sm;
+  .link {
+    @apply font-semibold text-fairway underline decoration-fairway/35 underline-offset-[6px] hover:decoration-fairway;
   }
-  .tbl thead th {
-    @apply bg-forest px-3 py-3 text-left font-medium whitespace-nowrap text-ivory sm:px-4;
+
+  /* 스코어카드처럼 가로줄로만 나눈 표 */
+  .card-table {
+    @apply w-full border-collapse border-t-2 border-pine text-left tabular-nums;
   }
-  .tbl td,
-  .tbl tbody th {
-    @apply border-b border-forest/15 px-3 py-3 text-left align-top sm:px-4;
+  .card-table th,
+  .card-table td {
+    @apply border-b border-rule py-4 pr-5 align-top;
   }
-  .tbl tbody th {
-    @apply bg-sand font-medium text-forest;
+  .card-table th:last-child,
+  .card-table td:last-child {
+    @apply pr-0;
+  }
+  .card-table thead th {
+    @apply py-3 text-[0.9375rem] font-medium text-body;
+  }
+  .card-table tbody th {
+    @apply font-medium text-ink;
   }
 }

@@ -1,226 +1,283 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import ContactBand from "@/components/ContactBand";
-import { contact } from "@/lib/site";
+import HoleChart from "@/components/HoleChart";
+import MembershipTypes from "@/components/MembershipTypes";
+import SiteLink from "@/components/SiteLink";
+import { courses } from "@/lib/course";
+import { contact, officialSites } from "@/lib/site";
 import accessMap from "@/public/images/access-map.jpg";
-import central from "@/public/images/course-central.jpg";
-import east from "@/public/images/course-east.jpg";
-import west from "@/public/images/course-west.jpg";
 import cottage from "@/public/images/cottage-10.jpg";
-import hero from "@/public/images/hero.jpg";
-import restaurant from "@/public/images/restaurant.jpg";
+import clubhouse from "@/public/images/hero.jpg";
+import homeLarge from "@/public/images/home-2880.webp";
+import homeMedium from "@/public/images/home-1920.webp";
+import homeMobile from "@/public/images/home-mobile.webp";
+import lvLake from "@/public/images/lv-lake.webp";
+import pvIsland from "@/public/images/pv-island.webp";
 
-const stats = [
-  { value: "1970", label: "개장" },
-  { value: "27 HOLES", label: "3개 코스" },
-  { value: "7 COTTAGES", label: "골프장 인접 숙박" },
-  { value: "50분", label: "나리타·하네다 공항에서" },
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const benefits = [
+  {
+    title: "패밀리 골프장 그린피 50% 할인",
+    text: "라스베가스 컨트리클럽과 팜밸리 컨트리클럽. 회원 비동반 게스트 요금 기준입니다.",
+  },
+  { title: "골프와 숙박 정회원가", text: "비회원은 정상가가 적용됩니다." },
+  { title: "예약 횟수 제한 없음", text: "정회원 동반이 필수입니다." },
+  { title: "성수기에도 최대 3박 연박", text: "3~5월과 9~11월에도 모든 회원이 이용할 수 있습니다." },
+  { title: "2인 라운드 가능", text: "회원에게만 제공됩니다." },
 ];
 
-const courses = [
-  { image: east, en: "EAST", ko: "동코스", text: "전략적인 경로 선택" },
-  { image: central, en: "CENTRAL", ko: "중코스", text: "정교한 그린 공략" },
-  { image: west, en: "WEST", ko: "서코스", text: "거리와 파워의 조화" },
-];
+function FamilyClub({
+  image,
+  alt,
+  name,
+  place,
+  text,
+  href,
+  site,
+}: {
+  image: typeof lvLake;
+  alt: string;
+  name: string;
+  place: string;
+  text: string;
+  href: string;
+  site: string;
+}) {
+  return (
+    <div>
+      <div className="relative aspect-[3/2] overflow-hidden bg-mist">
+        <Image
+          src={image}
+          alt={alt}
+          fill
+          placeholder="blur"
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="object-cover"
+        />
+      </div>
+      <h3 className="title-3 mt-6 text-pine">{name}</h3>
+      <p className="text-body">{place}</p>
+      <p className="mt-3 max-w-md">{text}</p>
+      <p className="mt-3 font-semibold text-pine">그린피 50% 할인</p>
+      <p className="mt-3 flex flex-wrap gap-x-7 gap-y-2">
+        <Link href={href} className="link">
+          클럽 자세히 보기
+        </Link>
+        <SiteLink href={site} className="link">
+          공식 홈페이지
+        </SiteLink>
+      </p>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
     <>
-      <section className="relative flex min-h-[78vh] items-end overflow-hidden bg-forest-deep">
-        <Image
-          src={hero}
-          alt="연못 너머로 보이는 혼치바 컨트리클럽 클럽하우스와 코스"
-          fill
-          priority
-          placeholder="blur"
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/90 via-forest-deep/30 to-transparent" />
-        <div className="container-x relative pt-32 pb-14 sm:pb-20">
-          <p className="eyebrow text-[#e3c891]">Chiba, Japan · Since 1970</p>
-          <h1 className="mt-4 font-serif text-4xl leading-tight font-semibold text-white sm:text-6xl">
-            오롯이 골프에
-            <br />
-            머무는 시간
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-            27홀 라운드와 코티지에서의 휴식. 혼치바 컨트리클럽.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/membership" className="btn btn-brass">
-              회원권 안내
+      <section className="relative -mt-[72px] flex min-h-[max(730px,calc(100svh-40px))] md:min-h-[max(780px,calc(100svh-40px))] xl:min-h-[max(620px,calc(100svh-40px))] flex-col justify-between overflow-hidden bg-[#6fbdf9]">
+        <picture className="absolute inset-0">
+          <source media="(max-width: 767px)" srcSet={homeMobile.src} />
+          <source media="(max-width: 1440px)" srcSet={homeMedium.src} />
+          <img
+            src={homeLarge.src}
+            alt="이른 아침의 혼치바 컨트리클럽 그린과 노란 깃발, 솔숲"
+            fetchPriority="high"
+            className="h-full w-full object-cover object-[60%_top] md:object-top"
+          />
+        </picture>
+
+        <div className="container-x relative pt-[88px] md:pt-[clamp(92px,11.5vh,150px)]">
+          <div className="md:ml-[40%] lg:ml-[43%]">
+            <h1 className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.22] tracking-[-0.03em] text-pine">
+              세 개의 골프장,
+              <br />
+              하나의 회원권
+            </h1>
+            <p className="mt-4 max-w-md font-medium text-pine md:mt-5 md:text-lg">
+              혼치바 컨트리클럽을 평생 내 골프장처럼. 라스베가스와 팜밸리까지 함께 누리세요.
+            </p>
+          </div>
+        </div>
+
+        <div className="on-dark container-x relative pb-10 md:pb-14">
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link href="/membership" className="btn btn-white">
+              회원권과 가격 보기
             </Link>
-            <Link href="/course" className="btn btn-ghost">
-              코스 둘러보기
-            </Link>
+            <a href={contact.membership.href} className="btn btn-pine">
+              상담 {contact.membership.tel}
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-forest/10 bg-ivory">
-        <dl className="container-x grid grid-cols-2 lg:grid-cols-4">
-          {stats.map((s, i) => (
+      <section className="container-x py-20 lg:py-32">
+        <p className="title-2 max-w-4xl text-pine">
+          평생 혼치바를 내 골프장처럼, 미국의 명문 골프장 라스베가스 컨트리클럽과 팜밸리
+          컨트리클럽을 50% 특별 할인 조건으로 이용하는 회원권입니다.
+        </p>
+
+        <div className="mt-14 lg:mt-20">
+          <div className="relative aspect-[4/3] overflow-hidden bg-mist sm:aspect-[21/9]">
+            <Image
+              src={clubhouse}
+              alt="연못 너머로 보이는 혼치바 컨트리클럽 클럽하우스와 코스"
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1240px) 1176px, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="mt-6 grid gap-x-10 gap-y-3 md:grid-cols-2">
+            <div>
+              <h2 className="title-2 text-pine">혼치바 컨트리클럽</h2>
+              <p className="text-body">일본 치바</p>
+            </div>
+            <div>
+              <p className="max-w-xl">
+                1970년 개장한 27홀 골프장과 삼나무 코티지 7동. 나리타·하네다 공항에서 차량으로 약
+                50분 걸립니다.
+              </p>
+              <p className="mt-3 font-semibold text-pine">회원 요금, 예약 횟수 제한 없음</p>
+              <p className="mt-3 flex flex-wrap gap-x-7 gap-y-2">
+                <Link href="/course" className="link">
+                  코스 자세히 보기
+                </Link>
+                <SiteLink href={officialSites.honchiba.href} className="link">
+                  공식 홈페이지
+                </SiteLink>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-16 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:mt-24">
+          <FamilyClub
+            image={lvLake}
+            alt="호수와 나무 사이로 클럽하우스가 보이는 라스베가스 컨트리클럽"
+            name="라스베가스 컨트리클럽"
+            place="미국 네바다"
+            text="1967년 개장. 스트립 인근의 18홀 PAR 72 프라이빗 파크랜드 코스입니다."
+            href="/family-cc#lvcc"
+            site={officialSites.lvcc.href}
+          />
+          <FamilyClub
+            image={pvIsland}
+            alt="호수에 둘러싸인 아일랜드 그린과 야자수가 있는 팜밸리 컨트리클럽"
+            name="팜밸리 컨트리클럽"
+            place="미국 캘리포니아"
+            text="코첼라밸리 팜데저트의 36홀. 챔피언십 코스와 쇼트 코스를 한곳에서 즐깁니다."
+            href="/family-cc#pvcc"
+            site={officialSites.pvcc.href}
+          />
+        </div>
+        <p className="mt-8 text-base text-body">
+          패밀리CC 할인은 회원 비동반 게스트 요금 기준입니다.
+        </p>
+      </section>
+
+      <section className="on-dark bg-pine text-white">
+        <div className="container-x py-20 lg:py-28">
+          <h2 className="title-2 max-w-3xl">27홀, 각기 다른 세 가지 라운드</h2>
+          <p className="mt-5 max-w-2xl text-white/80">
+            1970년 홋치 아키라(Akira Hocchi)의 설계로 개장했습니다. 막대는 각 홀의 길이입니다.
+          </p>
+          <div className="mt-12 lg:mt-16">
+            <HoleChart />
+          </div>
+          <div className="mt-8 hidden grid-cols-3 gap-x-8 md:grid">
+            {courses.map((c) => (
+              <p key={c.id} className="text-base text-white/80">
+                {c.text}
+              </p>
+            ))}
+          </div>
+          <Link
+            href="/course"
+            className="mt-10 inline-block font-semibold underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
+          >
+            홀별 스코어카드와 코스 지도 보기
+          </Link>
+        </div>
+      </section>
+
+      <section className="container-x py-20 lg:py-32">
+        <h2 className="title-2 text-pine">평생 회원권, 두 가지</h2>
+        <div className="mt-10">
+          <MembershipTypes />
+        </div>
+        <dl className="mt-14 border-t-2 border-pine">
+          {benefits.map((b) => (
             <div
-              key={s.label}
-              className={`py-8 text-center ${i % 2 ? "border-l border-forest/10" : ""} ${
-                i >= 2 ? "border-t border-forest/10 lg:border-t-0" : ""
-              } ${i === 2 ? "lg:border-l" : ""}`}
+              key={b.title}
+              className="grid gap-x-10 gap-y-1 border-b border-rule py-5 md:grid-cols-12"
             >
-              <dt className="font-serif text-2xl font-semibold text-forest sm:text-3xl">
-                {s.value}
-              </dt>
-              <dd className="mt-1 text-sm text-muted">{s.label}</dd>
+              <dt className="text-lg font-semibold text-pine md:col-span-5">{b.title}</dt>
+              <dd className="text-body md:col-span-7">{b.text}</dd>
             </div>
           ))}
         </dl>
+        <Link href="/membership" className="btn btn-pine mt-10">
+          요금과 가입절차 보기
+        </Link>
       </section>
 
-      <section className="container-x py-16 sm:py-24">
-        <div className="max-w-2xl">
-          <p className="eyebrow">Course</p>
-          <h2 className="h-display mt-3">27홀, 각기 다른 세 가지 라운드</h2>
-          <p className="mt-5 leading-relaxed text-muted">
-            1970년에 개장한 혼치바 컨트리클럽은 자연 지형을 따라 연못과 벙커를
-            배치한 골프장입니다. 홋치 아키라의 설계로 조성된 EAST·CENTRAL·WEST
-            코스에서 다양한 공략을 즐겨보세요.
-          </p>
-        </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {courses.map((c) => (
-            <Link key={c.en} href="/course" className="group block">
-              <div className="relative aspect-[3/2] overflow-hidden">
-                <Image
-                  src={c.image}
-                  alt={`${c.ko} 전경`}
-                  fill
-                  placeholder="blur"
-                  sizes="(min-width: 768px) 33vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <p className="mt-4 text-xs tracking-[0.25em] text-brass">{c.en}</p>
-              <p className="mt-1 font-serif text-xl font-semibold text-forest">
-                {c.ko}
-              </p>
-              <p className="mt-1 text-sm text-muted">{c.text}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-sand">
-        <div className="container-x grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-2">
-          <div className="relative aspect-[16/10] overflow-hidden lg:aspect-[4/3]">
+      <section className="bg-mist">
+        <div className="container-x py-20 lg:py-28">
+          <div className="relative aspect-[3/2] overflow-hidden sm:aspect-[13/4]">
             <Image
               src={cottage}
-              alt="해 질 무렵 불이 켜진 코티지 단지"
+              alt="해 질 무렵 불이 켜진 혼치바 코티지 단지"
               fill
               placeholder="blur"
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              sizes="(min-width: 1240px) 1176px, 100vw"
               className="object-cover"
             />
           </div>
-          <div>
-            <p className="eyebrow">Cottage</p>
-            <h2 className="h-display mt-3">라운드가 끝나면, 나만의 코티지로</h2>
-            <p className="mt-5 leading-relaxed text-muted">
-              골프장과 가까운 전용 27평 규모의 삼나무 통나무집 7동. 주방을 갖춘
-              독립형 숙소에서 동반자와 편안하게 쉬어가세요. 저녁에는 테라스에서
-              BBQ를 즐길 수 있습니다.
-            </p>
-            <Link href="/cottage" className="btn btn-primary mt-8">
-              코티지 보기
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="container-x py-16 sm:py-24">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
-          <div>
-            <p className="eyebrow">Membership</p>
-            <h2 className="h-display mt-3">10년을 함께하는 회원권</h2>
-            <p className="mt-5 leading-relaxed text-muted">
-              골프와 숙박 20% 상당 할인, 2인 라운드까지. 예약
-              횟수 제한 없이 성수기에도 최대 3박 연박이 가능합니다.
-            </p>
-            <Link href="/membership" className="btn btn-primary mt-8">
-              회원권 자세히 보기
-            </Link>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[
-              { name: "골드", price: "1,200만원", who: "정회원 1명 · 무기명 3명" },
-              { name: "블랙", price: "800만원", who: "정회원 1명" },
-            ].map((m) => (
-              <div key={m.name} className="border border-forest/15 bg-white p-7">
-                <p className="text-xs tracking-[0.25em] text-brass">10년 소멸형</p>
-                <p className="mt-2 font-serif text-2xl font-semibold text-forest">
-                  {m.name}
-                </p>
-                <p className="mt-4 font-serif text-3xl text-ink">{m.price}</p>
-                <p className="mt-3 text-sm text-muted">{m.who}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-forest-deep text-ivory">
-        <div className="container-x grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-2">
-          <div>
-            <p className="eyebrow text-[#e3c891]">Access</p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold sm:text-4xl">
-              공항에서 골프장까지 약 50분
+          <div className="mt-8 grid gap-x-10 gap-y-5 md:grid-cols-2">
+            <h2 className="title-2 text-pine">
+              라운드가 끝나면,
+              <br />
+              나만의 코티지로
             </h2>
-            <ul className="mt-6 space-y-3 text-ivory/80">
-              <li>나리타·하네다 공항에서 차량 약 50분</li>
-              <li>도쿄 도심에서 약 50~60분</li>
-              <li>{contact.clubAddress}</li>
-            </ul>
-            <p className="mt-4 text-xs text-ivory/50">
-              이동 시간은 출발 지점과 교통 상황에 따라 달라집니다.
-            </p>
-          </div>
-          <div className="relative aspect-[4/3] overflow-hidden">
-            <Image
-              src={accessMap}
-              alt="치바현 내 혼치바 컨트리클럽과 코티지 위치 약도"
-              fill
-              placeholder="blur"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
+            <div>
+              <p className="max-w-xl text-body">
+                피톤치드 나무 향이 진한 삼나무 통나무집 7동이 골프장 바로 곁에 있습니다. 주방을 갖춘
+                독립형 콘도미니엄 숙소에서 동반자와 편안하게 쉬어가세요.
+              </p>
+              <Link href="/cottage" className="link mt-4 inline-block">
+                코티지 둘러보기
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="container-x grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-2">
-        <div className="relative order-last aspect-[3/2] overflow-hidden lg:order-first">
+      <section className="container-x grid items-center gap-x-10 gap-y-10 py-20 lg:grid-cols-12 lg:py-32">
+        <div className="lg:col-span-6">
+          <h2 className="title-2 text-pine">공항에서 골프장까지 약 50분</h2>
+          <p className="mt-5 max-w-lg text-body">
+            나리타·하네다 공항에서 차량으로 약 50분, 도쿄 도심에서 약 50~60분 걸립니다. 이동 시간은
+            출발 지점과 교통 상황에 따라 달라집니다.
+          </p>
+          <p className="mt-4 text-body">{contact.clubAddress}</p>
+          <Link href="/reservation" className="btn btn-line mt-8">
+            예약 방법과 오시는 길
+          </Link>
+        </div>
+        <div className="relative aspect-[4/3] overflow-hidden bg-mist lg:col-span-6">
           <Image
-            src={restaurant}
-            alt="목조 천장의 클럽하우스 레스토랑"
+            src={accessMap}
+            alt="치바현 내 혼치바 컨트리클럽과 코티지 위치 약도"
             fill
             placeholder="blur"
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
           />
         </div>
-        <div>
-          <p className="eyebrow">Clubhouse</p>
-          <h2 className="h-display mt-3">라운드 전후의 시간을 편안하게</h2>
-          <p className="mt-5 leading-relaxed text-muted">
-            자연을 바라보며 식사하는 레스토랑, 모임을 위한 별실과 라커룸을 갖추고
-            있습니다. 라운드를 마친 뒤 여유롭게 머물러 보세요.
-          </p>
-          <Link href="/facilities" className="btn btn-primary mt-8">
-            시설 보기
-          </Link>
-        </div>
       </section>
-
-      <ContactBand />
     </>
   );
 }
